@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALI LAHLOU | Atelier d'Architecture & Design</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Inter:wght@200;300;400;600&family=Tenor+Sans&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Palette Shamshiri: Crémeux, Terreux, Profond */
+            --bg-primary: #F7F5F2;
+            --text-primary: #2C2926;
+            --accent-main: #6B5E4F;
+            --ui-border: rgba(44, 41, 38, 0.08);
+        }
+
+        [data-theme='stone'] {
+            --bg-primary: #DEDCD5;
+            --text-primary: #3A3A38;
+            --accent-main: #5E6158;
+            --ui-border: rgba(58, 58, 56, 0.1);
+        }
+
+        [data-theme='midnight'] {
+            --bg-primary: #1A1A1A;
+            --text-primary: #E5E1DA;
+            --accent-main: #A89B8C;
+            --ui-border: rgba(229, 225, 218, 0.08);
+        }
+        
+        * {
+            cursor: none !important;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            transition: background-color 1.5s cubic-bezier(0.16, 1, 0.3, 1), color 1.2s ease;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        .serif-heading {
+            font-family: 'Libre+Baskerville', serif;
+            font-weight: 400;
+        }
+
+        .architectural-font {
+            font-family: 'Tenor Sans', sans-serif;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+        }
+
+        #custom-cursor {
+            width: 6px;
+            height: 6px;
+            background: var(--text-primary);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.1s ease-out;
+        }
+
+        #cursor-follower {
+            width: 30px;
+            height: 30px;
+            border: 0.5px solid var(--text-primary);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9998;
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            opacity: 0.3;
+        }
+
+        .hovering #cursor-follower {
+            transform: scale(2);
+            background: var(--text-primary);
+            opacity: 0.05;
+        }
+
+        ::-webkit-scrollbar { width: 3px; }
+        ::-webkit-scrollbar-track { background: var(--bg-primary); }
+        ::-webkit-scrollbar-thumb { background: var(--accent-main); }
+
+        .image-reveal {
+            overflow: hidden;
+            position: relative;
+        }
+        .image-reveal img {
+            transition: transform 2.5s cubic-bezier(0.16, 1, 0.3, 1), filter 1.5s ease;
+            filter: brightness(0.95);
+        }
+        .image-reveal:hover img {
+            transform: scale(1.05);
+            filter: brightness(1);
+        }
+
+        @keyframes shamshiriFade {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-in-up {
+            animation: shamshiriFade 1.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .logo-tracking {
+            letter-spacing: 0.4em;
+        }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body>
+    <div id="custom-cursor"></div>
+    <div id="cursor-follower"></div>
+    <div id="root"></div>
+    <script>
+        const cursor = document.getElementById('custom-cursor');
+        const follower = document.getElementById('cursor-follower');
+        
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+            
+            setTimeout(() => {
+                follower.style.left = e.clientX - 15 + 'px';
+                follower.style.top = e.clientY - 15 + 'px';
+            }, 50);
+        });
+
+        document.addEventListener('mouseover', (e) => {
+            if (e.target.tagName === 'BUTTON' || e.target.tagName === 'A' || e.target.closest('button') || e.target.closest('a')) {
+                document.body.classList.add('hovering');
+            }
+        });
+
+        document.addEventListener('mouseout', () => {
+            document.body.classList.remove('hovering');
+        });
+    </script>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>
